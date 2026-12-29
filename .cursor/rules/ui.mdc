@@ -1,0 +1,14 @@
+---
+description: Strict monochrome, compact UI rules using shadcn/ui
+globs: ["**/*.tsx", "**/*.css"]
+---
+
+# UI Rules
+- Only import UI primitives from `@/components/ui/*`. Never build custom buttons, inputs, cards, modals, or badges from scratch.
+- Always use the `cn()` utility for merging Tailwind classes; no inline styles.
+- Never hardcode hex colors. Use CSS variables (`bg-background`, `text-foreground`, `text-muted-foreground`, `border-border`) or neutral zinc scales (`bg-zinc-50`, `border-zinc-200`, `text-zinc-900`, `text-zinc-500`).
+- **Text & icon contrast hierarchy:** Never use pure black (`text-black` or `text-zinc-950`) for unselected/inactive elements. Use `text-zinc-500` or `text-zinc-600` for inactive nav links, default icons, and secondary labels. Reserve `text-zinc-900` (with `font-medium`) strictly for active/selected states, hover states, page titles, and primary headings.
+- No gradients, no colored card backgrounds, and no heavy drop shadows. Separate surfaces with `1px` borders and subtle background shifts (`bg-zinc-50` sidebar next to `bg-white` main canvas).
+- Keep desktop app density compact: base font `text-sm` (14px) or `text-[13px]`, page titles max `text-lg font-medium`, card padding `p-4`, gaps `gap-3` or `gap-4`.
+- Primary buttons must be monochrome dark (`bg-zinc-900 text-white hover:bg-zinc-800`). Reserve color strictly for small status dots or tiny badges.
+- Icons must be from `lucide-react`, sized `w-4 h-4` (`16px`) or `w-3.5 h-3.5` (`14px`).
